@@ -81,7 +81,7 @@ def feature_transform(
             for j in range(i, n_atoms):
                 cm_l2_unique[k] = cm_l2_sorted[i, j]
                 k += 1
-        return cm_l2_sorted
+        return cm_l2_unique
     elif transform == FeatureTransform.COULOMB_MATRIX_RANDOM:
         cm = CoulombMatrix(
             n_atoms_max=n_atoms,
@@ -98,7 +98,7 @@ def feature_transform(
             for j in range(i, n_atoms):
                 cm_random_unique[k] = cm_random[i, j]
                 k += 1
-        return cm_random
+        return cm_random_unique
     else:
         raise ValueError(f"Unknown feature transformation: {transform}")
 
